@@ -1,9 +1,13 @@
+// Get the right panel element
 const rightPanel = document.getElementById('rightPanel');
 
+// Create expand/collapse button
 const toggleExpand = document.createElement('button');
 toggleExpand.id = 'toggleExpand';
 toggleExpand.className = 'btn btn-small';
 toggleExpand.setAttribute('aria-label', 'Expand');
+
+// Add chevron icon to button
 const chevronIcon = document.createElement('iconify-icon');
 chevronIcon.id = 'chevronIcon';
 chevronIcon.setAttribute('icon', 'mdi:chevron-right');
@@ -12,10 +16,12 @@ chevronIcon.setAttribute('height', '20');
 chevronIcon.className = 'chevron-icon';
 toggleExpand.appendChild(chevronIcon);
 
+// State variables
 let isExpanded = false;
 let activeKey = 'dashboard';
 let currentTheme = localStorage.getItem('theme') || 'dark';
 
+// Theme management functions
 function setTheme(theme) {
     currentTheme = theme;
     document.documentElement.setAttribute('data-theme', theme);
@@ -31,6 +37,7 @@ function initTheme() {
     setTheme(currentTheme);
 }
 
+// Icon sets for different sections
 const ICON_SETS = {
     dashboard: [
         { label: 'Board', icon: 'mdi:view-dashboard-outline' },
@@ -42,22 +49,24 @@ const ICON_SETS = {
         { label: 'Notes', icon: 'mdi:clipboard-text-outline' },
         { label: 'Star', icon: 'mdi:star-outline' },
         { label: 'Doc', icon: 'mdi:note-text-outline' },
-        { label: 'Wave', icon: 'mdi:waveform' },
+        { label: 'Wave', icon: 'mdi:waveform' }
     ],
     tasks: [
         { label: 'Inbox', icon: 'mdi:inbox-outline' },
         { label: 'Today', icon: 'mdi:calendar-today' },
         { label: 'Upcoming', icon: 'mdi:calendar-arrow-right' },
         { label: 'Completed', icon: 'mdi:check-circle-outline' },
-        { label: 'Flagged', icon: 'mdi:flag-outline' },
-    ],
+        { label: 'Flagged', icon: 'mdi:flag-outline' }
+    ]
 };
 
+// Render collapsed sidebar view
 function renderCollapsed() {
     rightPanel.className = 'right-panel collapsed no-scrollbar';
     rightPanel.innerHTML = '';
     rightPanel.appendChild(toggleExpand);
 
+    // Create icon list for collapsed view
     const iconList = document.createElement('div');
     iconList.className = 'collapsed-icons';
     const items = ICON_SETS[activeKey] || [];
@@ -67,6 +76,7 @@ function renderCollapsed() {
     }).join('');
     rightPanel.appendChild(iconList);
 
+    // Add spacer at bottom
     const spacer = document.createElement('div');
     spacer.className = 'collapsed-spacer';
     rightPanel.appendChild(spacer);
@@ -74,10 +84,12 @@ function renderCollapsed() {
     chevronIcon.classList.remove('rotated');
 }
 
+// Build sticky header with title and search
 function buildStickyHeader(titleText) {
     const sticky = document.createElement('div');
     sticky.className = 'sticky-header';
 
+    // Header section
     const header = document.createElement('div');
     header.className = 'header';
     const title = document.createElement('h2');
@@ -87,6 +99,7 @@ function buildStickyHeader(titleText) {
     header.appendChild(toggleExpand);
     sticky.appendChild(header);
 
+    // Search section
     const search = document.createElement('div');
     search.className = 'search-container';
     search.innerHTML = `
@@ -96,6 +109,7 @@ function buildStickyHeader(titleText) {
         </div>`;
     sticky.appendChild(search);
 
+    // Divider
     const divider = document.createElement('div');
     divider.className = 'header-divider';
     sticky.appendChild(divider);
