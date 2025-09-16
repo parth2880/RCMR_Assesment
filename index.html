@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sidebar - Dashboard/Tasks</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+</head>
+
+<body>
+    <div class="layout">
+        <aside id="sidebar" class="sidebar">
+            <div class="left-rail">
+                <div class="logo-section">
+                    <button class="btn" aria-label="Logo">
+                        <iconify-icon width="20" height="20" icon="mdi:view-dashboard-outline"
+                            class="btn-icon"></iconify-icon>
+                    </button>
+
+                    <div class="nav-section">
+                        <button class="nav-item active" data-key="dashboard" aria-label="Dashboard">
+                            <iconify-icon width="20" height="20" icon="mdi:view-dashboard-outline"
+                                class="nav-icon"></iconify-icon>
+                        </button>
+                        <button class="nav-item" data-key="tasks" aria-label="Tasks">
+                            <iconify-icon width="20" height="20" icon="mdi:clipboard-text-outline"
+                                class="nav-icon"></iconify-icon>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bottom-section">
+                    <button class="btn btn-round theme-switcher" aria-label="Toggle theme">
+                        <iconify-icon width="20" height="20" icon="mdi:theme-light-dark"
+                            class="theme-icon"></iconify-icon>
+                    </button>
+                    <button class="btn btn-round" aria-label="Settings">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                            <path fill="currentColor"
+                                d="m19.59 15.5l-1.82-1.3c.3-1.08.32-2.25 0-3.42l1.82-1.28L18.14 7l-2.03.92c-.79-.8-1.79-1.42-2.96-1.71L12.95 4h-2.9l-.2 2.21c-1.17.29-2.17.91-2.96 1.71L4.86 7L3.41 9.5l1.82 1.28c-.32 1.17-.3 2.34 0 3.42l-1.82 1.3L4.86 18l2.03-.93c.79.79 1.79 1.39 2.96 1.7l.2 2.23h2.9l.2-2.23c1.17-.31 2.17-.91 2.96-1.7l2.03.93zM13.5 3c.27 0 .5.2.5.46l.18 2.04c.76.28 1.44.69 2.05 1.18l1.85-.87c.23-.12.52-.04.66.19l2 3.5c.14.21.06.5-.16.65l-1.67 1.17c.13.8.12 1.59 0 2.36l1.67 1.17c.22.15.3.44.16.65l-2 3.5c-.14.21-.43.29-.66.17l-1.85-.86c-.61.49-1.29.89-2.05 1.19l-.18 2c0 .29-.23.5-.5.5h-4a.5.5 0 0 1-.5-.5l-.18-2c-.76-.3-1.44-.7-2.05-1.19l-1.85.86c-.23.12-.52.04-.66-.17l-2-3.5c-.14-.21-.06-.5.16-.65l1.67-1.17c-.12-.77-.13-1.56 0-2.36l-1.67-1.17c-.22-.15-.3-.44-.16-.65l2-3.5c.14-.23.43-.31.66-.19l1.85.87c.61-.49 1.29-.9 2.05-1.18L9 3.46c0-.26.23-.46.5-.46zm-2 6a3.5 3.5 0 0 1 3.5 3.5a3.5 3.5 0 0 1-3.5 3.5A3.5 3.5 0 0 1 8 12.5A3.5 3.5 0 0 1 11.5 9m0 1A2.5 2.5 0 0 0 9 12.5a2.5 2.5 0 0 0 2.5 2.5a2.5 2.5 0 0 0 2.5-2.5a2.5 2.5 0 0 0-2.5-2.5" />
+                        </svg>
+                    </button>
+                    <button class="btn btn-round" aria-label="Profile">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                            <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                stroke-width="2">
+                                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                                <circle cx="12" cy="7" r="4" />
+                            </g>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div id="rightPanel" class="right-panel collapsed no-scrollbar"></div>
+        </aside>
+
+        <main class="main-content">Click Dashboard or Tasks to switch right-side icons. Click chevron to
+            expand/collapse.</main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
